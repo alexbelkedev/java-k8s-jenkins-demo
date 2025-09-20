@@ -24,17 +24,20 @@ spec:
                 configMapKeyRef:
                   name: app-config
                   key: APP_MESSAGE
+            # Limit JVM heap so it fits comfortably
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Xms64m -Xmx128m -XX:+UseContainerSupport -XX:MaxRAMPercentage=60.0"
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
               port: 8080
-            initialDelaySeconds: 10
+            initialDelaySeconds: 20
             periodSeconds: 5
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
               port: 8080
-            initialDelaySeconds: 20
+            initialDelaySeconds: 30
             periodSeconds: 10
           resources:
             requests:
@@ -42,4 +45,4 @@ spec:
               memory: "128Mi"
             limits:
               cpu: "500m"
-              memory: "256Mi"
+              memory: "512Mi"
